@@ -124,10 +124,11 @@ MIT
 
 ## 👤 Autor
 
-Santiago Zuluaga
+Steven Zuluaga
 
 ## 🔗 Enlaces
 
 - [Repositorio](https://github.com/szuluaga-beep/mean-stack-ecommerce)
 - [Issues](https://github.com/szuluaga-beep/mean-stack-ecommerce/issues)
+- [Project](https://github.com/users/szuluaga-beep/projects/6)
 - [Discussions](https://github.com/szuluaga-beep/mean-stack-ecommerce/discussions)
