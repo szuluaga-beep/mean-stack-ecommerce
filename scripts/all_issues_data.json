@@ -1,0 +1,821 @@
+{
+  "issues": {
+    "7": {
+      "title": "2.1.1 Crear entidad User en dominio",
+      "role": "Desarrollador Backend",
+      "action": "crear la entidad User con propiedades necesarias",
+      "value": "tener un modelo de usuario bien definido",
+      "scenarios": [
+        {
+          "name": "Definir propiedades de User",
+          "given": "estoy creando la entidad User",
+          "when": "defino propiedades: id, email, password, nombre, rol",
+          "then": "la entidad User está completa"
+        },
+        {
+          "name": "Validar email único",
+          "given": "la entidad User está creada",
+          "when": "intento crear dos usuarios con el mismo email",
+          "then": "el sistema rechaza el segundo usuario"
+        }
+      ],
+      "notes": [
+        "Usar decoradores de TypeORM/Mongoose",
+        "Incluir validaciones básicas",
+        "Requerimientos: 1.1, 1.6"
+      ]
+    },
+    "8": {
+      "title": "2.1.2 Crear puerto IUserRepository",
+      "role": "Desarrollador Backend",
+      "action": "definir la interfaz del repositorio de usuarios",
+      "value": "tener un contrato claro para acceso a datos",
+      "scenarios": [
+        {
+          "name": "Definir métodos del puerto",
+          "given": "estoy diseñando la arquitectura hexagonal",
+          "when": "defino métodos: findById, findByEmail, create, update",
+          "then": "el puerto está listo para implementación"
+        }
+      ],
+      "notes": [
+        "Seguir patrón de arquitectura hexagonal",
+        "Usar TypeScript interfaces",
+        "Requerimientos: 1.1"
+      ]
+    },
+    "9": {
+      "title": "2.1.3 Implementar adaptador MongoDB para UserRepository",
+      "role": "Desarrollador Backend",
+      "action": "implementar el repositorio de usuarios con MongoDB",
+      "value": "poder persistir usuarios en la base de datos",
+      "scenarios": [
+        {
+          "name": "Crear schema Mongoose",
+          "given": "tengo el puerto IUserRepository",
+          "when": "creo schema Mongoose para usuarios",
+          "then": "puedo guardar usuarios en MongoDB"
+        },
+        {
+          "name": "Agregar índices",
+          "given": "el schema está creado",
+          "when": "agrego índice en email",
+          "then": "las búsquedas por email son rápidas"
+        }
+      ],
+      "notes": [
+        "Usar Mongoose con TypeScript",
+        "Implementar todos los métodos del puerto",
+        "Requerimientos: 10.1, 10.5"
+      ]
+    },
+    "10": {
+      "title": "2.1.4 Crear servicio de autenticación (JWT + Bcrypt)",
+      "role": "Desarrollador Backend",
+      "action": "implementar lógica de autenticación con JWT y Bcrypt",
+      "value": "poder autenticar usuarios de forma segura",
+      "scenarios": [
+        {
+          "name": "Hashear contraseña",
+          "given": "un usuario se registra",
+          "when": "hasheo la contraseña con Bcrypt",
+          "then": "la contraseña se almacena de forma segura"
+        },
+        {
+          "name": "Generar token JWT",
+          "given": "un usuario hace login",
+          "when": "genero un token JWT",
+          "then": "el usuario recibe un token válido"
+        }
+      ],
+      "notes": [
+        "Usar bcryptjs para hashing",
+        "Usar @nestjs/jwt para tokens",
+        "Requerimientos: 1.1, 1.2, 14.2"
+      ]
+    },
+    "11": {
+      "title": "2.1.5 Crear controlador de autenticación",
+      "role": "Desarrollador Backend",
+      "action": "crear endpoints de autenticación",
+      "value": "que los usuarios puedan registrarse y hacer login",
+      "scenarios": [
+        {
+          "name": "Endpoint POST /auth/register",
+          "given": "tengo el servicio de autenticación",
+          "when": "hago POST a /auth/register con email y password",
+          "then": "se crea un nuevo usuario"
+        },
+        {
+          "name": "Endpoint POST /auth/login",
+          "given": "tengo usuarios en la base de datos",
+          "when": "hago POST a /auth/login con credenciales válidas",
+          "then": "recibo un token JWT"
+        }
+      ],
+      "notes": [
+        "Validar entrada con DTOs",
+        "Manejar errores apropiadamente",
+        "Requerimientos: 1.1, 1.6"
+      ]
+    },
+    "12": {
+      "title": "2.2.1 Crear entidad Product en dominio",
+      "role": "Desarrollador Backend",
+      "action": "crear la entidad Product con propiedades necesarias",
+      "value": "tener un modelo de producto bien definido",
+      "scenarios": [
+        {
+          "name": "Definir propiedades de Product",
+          "given": "estoy creando la entidad Product",
+          "when": "defino propiedades: id, nombre, descripción, precio, stock",
+          "then": "la entidad Product está completa"
+        }
+      ],
+      "notes": [
+        "Incluir categoría e imagen URL",
+        "Validar precio > 0",
+        "Requerimientos: 2.1, 3.1"
+      ]
+    },
+    "13": {
+      "title": "2.2.2 Crear puerto IProductRepository",
+      "role": "Desarrollador Backend",
+      "action": "definir la interfaz del repositorio de productos",
+      "value": "tener un contrato claro para acceso a datos de productos",
+      "scenarios": [
+        {
+          "name": "Definir métodos CRUD",
+          "given": "estoy diseñando el repositorio",
+          "when": "defino métodos: findAll, findById, create, update, delete",
+          "then": "el puerto está listo"
+        }
+      ],
+      "notes": [
+        "Incluir métodos de búsqueda y filtrado",
+        "Requerimientos: 2.1, 2.2"
+      ]
+    },
+    "14": {
+      "title": "2.2.3 Implementar adaptador MongoDB para ProductRepository",
+      "role": "Desarrollador Backend",
+      "action": "implementar el repositorio de productos con MongoDB",
+      "value": "poder persistir productos en la base de datos",
+      "scenarios": [
+        {
+          "name": "Crear schema Mongoose",
+          "given": "tengo el puerto IProductRepository",
+          "when": "creo schema Mongoose para productos",
+          "then": "puedo guardar productos en MongoDB"
+        }
+      ],
+      "notes": [
+        "Agregar índices en nombre, categoría, stock",
+        "Implementar paginación",
+        "Requerimientos: 10.1, 10.5"
+      ]
+    },
+    "15": {
+      "title": "2.2.4 Crear controlador de productos",
+      "role": "Desarrollador Backend",
+      "action": "crear endpoints de productos",
+      "value": "que los usuarios puedan ver y gestionar productos",
+      "scenarios": [
+        {
+          "name": "GET /products con filtros",
+          "given": "hay productos en la base de datos",
+          "when": "hago GET a /products?categoria=electronics",
+          "then": "recibo productos filtrados"
+        },
+        {
+          "name": "POST /products (solo admin)",
+          "given": "soy administrador",
+          "when": "hago POST a /products con datos de producto",
+          "then": "se crea un nuevo producto"
+        }
+      ],
+      "notes": [
+        "Implementar paginación y filtros",
+        "Proteger endpoints de admin",
+        "Requerimientos: 2.1, 2.2, 3.1, 9.5"
+      ]
+    },
+    "16": {
+      "title": "2.3.1 Crear entidad Order en dominio",
+      "role": "Desarrollador Backend",
+      "action": "crear la entidad Order con propiedades necesarias",
+      "value": "tener un modelo de pedido bien definido",
+      "scenarios": [
+        {
+          "name": "Definir propiedades de Order",
+          "given": "estoy creando la entidad Order",
+          "when": "defino propiedades: id, usuarioId, productos, dirección, estado, total",
+          "then": "la entidad Order está completa"
+        }
+      ],
+      "notes": [
+        "Incluir fecha de creación y actualización",
+        "Estados: pending, processing, shipped, delivered",
+        "Requerimientos: 5.1, 6.1"
+      ]
+    },
+    "17": {
+      "title": "2.3.2 Crear puerto IOrderRepository",
+      "role": "Desarrollador Backend",
+      "action": "definir la interfaz del repositorio de pedidos",
+      "value": "tener un contrato claro para acceso a datos de pedidos",
+      "scenarios": [
+        {
+          "name": "Definir métodos",
+          "given": "estoy diseñando el repositorio",
+          "when": "defino métodos: findById, findByUserId, create, update",
+          "then": "el puerto está listo"
+        }
+      ],
+      "notes": [
+        "Incluir búsqueda por estado",
+        "Requerimientos: 6.1, 7.1"
+      ]
+    },
+    "18": {
+      "title": "2.3.3 Implementar adaptador MongoDB para OrderRepository",
+      "role": "Desarrollador Backend",
+      "action": "implementar el repositorio de pedidos con MongoDB",
+      "value": "poder persistir pedidos en la base de datos",
+      "scenarios": [
+        {
+          "name": "Crear schema Mongoose",
+          "given": "tengo el puerto IOrderRepository",
+          "when": "creo schema Mongoose para pedidos",
+          "then": "puedo guardar pedidos en MongoDB"
+        }
+      ],
+      "notes": [
+        "Agregar índices en usuarioId y estado",
+        "Usar referencias a User y Product",
+        "Requerimientos: 10.1, 10.5"
+      ]
+    },
+    "19": {
+      "title": "2.3.4 Crear controlador de pedidos",
+      "role": "Desarrollador Backend",
+      "action": "crear endpoints de pedidos",
+      "value": "que los usuarios puedan crear y ver pedidos",
+      "scenarios": [
+        {
+          "name": "GET /orders (filtrado por rol)",
+          "given": "soy comprador",
+          "when": "hago GET a /orders",
+          "then": "veo solo mis pedidos"
+        },
+        {
+          "name": "POST /orders",
+          "given": "tengo items en el carrito",
+          "when": "hago POST a /orders",
+          "then": "se crea un nuevo pedido"
+        }
+      ],
+      "notes": [
+        "Validar que usuario solo vea sus pedidos",
+        "Admin puede ver todos los pedidos",
+        "Requerimientos: 5.1, 6.1, 6.2, 7.1"
+      ]
+    },
+    "20": {
+      "title": "2.4 Implementar middleware y configuración global",
+      "role": "Desarrollador Backend",
+      "action": "crear middleware global para autenticación y logging",
+      "value": "tener seguridad y observabilidad en toda la aplicación",
+      "scenarios": [
+        {
+          "name": "Middleware de autenticación",
+          "given": "una solicitud llega al servidor",
+          "when": "valido el token JWT",
+          "then": "la solicitud continúa si es válido"
+        },
+        {
+          "name": "Middleware de logging",
+          "given": "una solicitud se procesa",
+          "when": "registro método, ruta, estado, tiempo",
+          "then": "tengo logs de todas las solicitudes"
+        }
+      ],
+      "notes": [
+        "Implementar rate limiting",
+        "Configurar CORS",
+        "Requerimientos: 1.3, 1.5, 9.1, 9.2"
+      ]
+    },
+    "21": {
+      "title": "3.1 Implementar módulo de autenticación (Frontend)",
+      "role": "Desarrollador Frontend",
+      "action": "crear módulo de autenticación en Angular",
+      "value": "que los usuarios puedan registrarse y hacer login",
+      "scenarios": [
+        {
+          "name": "Componente LoginComponent",
+          "given": "estoy en la página de login",
+          "when": "ingreso email y password",
+          "then": "se envía solicitud al backend"
+        },
+        {
+          "name": "Guardar token",
+          "given": "recibo token del backend",
+          "when": "guardo token en LocalStorage",
+          "then": "puedo hacer solicitudes autenticadas"
+        }
+      ],
+      "notes": [
+        "Usar Material Design",
+        "Validación de formularios en tiempo real",
+        "Requerimientos: 1.1, 8.3, 8.5"
+      ]
+    },
+    "22": {
+      "title": "3.2 Implementar módulo de productos (Frontend)",
+      "role": "Desarrollador Frontend",
+      "action": "crear módulo de catálogo de productos",
+      "value": "que los usuarios puedan ver y buscar productos",
+      "scenarios": [
+        {
+          "name": "Listar productos",
+          "given": "estoy en la página de catálogo",
+          "when": "cargo la página",
+          "then": "veo lista de productos con imagen, nombre, precio"
+        },
+        {
+          "name": "Buscar productos",
+          "given": "estoy en el catálogo",
+          "when": "ingreso término de búsqueda",
+          "then": "veo productos filtrados"
+        }
+      ],
+      "notes": [
+        "Implementar paginación",
+        "Filtros por categoría",
+        "Requerimientos: 3.1, 3.2, 3.3, 3.4"
+      ]
+    },
+    "23": {
+      "title": "3.3 Implementar módulo de carrito (Frontend)",
+      "role": "Desarrollador Frontend",
+      "action": "crear módulo de carrito de compras",
+      "value": "que los usuarios puedan agregar productos al carrito",
+      "scenarios": [
+        {
+          "name": "Agregar al carrito",
+          "given": "estoy viendo un producto",
+          "when": "hago click en 'Agregar al carrito'",
+          "then": "el producto se agrega al carrito"
+        },
+        {
+          "name": "Ver carrito",
+          "given": "tengo productos en el carrito",
+          "when": "hago click en el icono del carrito",
+          "then": "veo lista de productos con total"
+        }
+      ],
+      "notes": [
+        "Almacenar en LocalStorage",
+        "Validar cantidad vs stock",
+        "Requerimientos: 4.1, 4.2, 4.3, 4.5"
+      ]
+    },
+    "24": {
+      "title": "3.4 Implementar módulo de pedidos (Frontend)",
+      "role": "Desarrollador Frontend",
+      "action": "crear módulo de checkout y historial de pedidos",
+      "value": "que los usuarios puedan completar compras y ver historial",
+      "scenarios": [
+        {
+          "name": "Checkout",
+          "given": "tengo productos en el carrito",
+          "when": "hago click en 'Proceder al pago'",
+          "then": "veo formulario de envío"
+        },
+        {
+          "name": "Ver historial",
+          "given": "soy usuario autenticado",
+          "when": "voy a 'Mis pedidos'",
+          "then": "veo lista de mis pedidos"
+        }
+      ],
+      "notes": [
+        "Validación de formulario de envío",
+        "Mostrar estado de pedidos",
+        "Requerimientos: 5.1, 5.2, 5.3, 7.1, 7.2"
+      ]
+    },
+    "25": {
+      "title": "3.5 Implementar componentes compartidos y Material Design",
+      "role": "Desarrollador Frontend",
+      "action": "crear componentes compartidos y configurar Material Design",
+      "value": "tener interfaz consistente y profesional",
+      "scenarios": [
+        {
+          "name": "HeaderComponent",
+          "given": "estoy en cualquier página",
+          "when": "veo el header",
+          "then": "veo navegación y logo"
+        },
+        {
+          "name": "Material Design",
+          "given": "estoy usando la aplicación",
+          "when": "interactúo con componentes",
+          "then": "veo diseño moderno y responsive"
+        }
+      ],
+      "notes": [
+        "Crear módulo compartido",
+        "Tema personalizado de Material",
+        "Requerimientos: 8.1, 8.4"
+      ]
+    },
+    "26": {
+      "title": "3.6 Configurar enrutamiento y guards",
+      "role": "Desarrollador Frontend",
+      "action": "configurar routing y guards de autorización",
+      "value": "proteger rutas y controlar acceso",
+      "scenarios": [
+        {
+          "name": "Guard de autenticación",
+          "given": "no estoy autenticado",
+          "when": "intento acceder a ruta protegida",
+          "then": "me redirige a login"
+        },
+        {
+          "name": "Guard de admin",
+          "given": "soy usuario normal",
+          "when": "intento acceder a panel de admin",
+          "then": "me redirige a home"
+        }
+      ],
+      "notes": [
+        "Lazy loading de módulos",
+        "Requerimientos: 8.2, 8.6, 1.5"
+      ]
+    },
+    "27": {
+      "title": "4.1 Integrar frontend con backend",
+      "role": "Desarrollador Full Stack",
+      "action": "conectar frontend y backend completamente",
+      "value": "tener aplicación funcional end-to-end",
+      "scenarios": [
+        {
+          "name": "Flujo de login",
+          "given": "estoy en la página de login",
+          "when": "ingreso credenciales",
+          "then": "me autentico y veo el catálogo"
+        },
+        {
+          "name": "Flujo de compra",
+          "given": "estoy autenticado",
+          "when": "agrego producto al carrito y hago checkout",
+          "then": "se crea pedido en el backend"
+        }
+      ],
+      "notes": [
+        "Configurar URL base de API",
+        "Crear interceptores HTTP",
+        "Requerimientos: 9.1, 1.3, 1.4"
+      ]
+    },
+    "28": {
+      "title": "4.2 Optimizar rendimiento",
+      "role": "Desarrollador Full Stack",
+      "action": "optimizar rendimiento de frontend y backend",
+      "value": "tener aplicación rápida y responsiva",
+      "scenarios": [
+        {
+          "name": "Lazy loading de imágenes",
+          "given": "estoy en catálogo con muchos productos",
+          "when": "hago scroll",
+          "then": "las imágenes se cargan bajo demanda"
+        },
+        {
+          "name": "Paginación en backend",
+          "given": "hay muchos productos",
+          "when": "hago GET a /products",
+          "then": "recibo solo 20 productos por página"
+        }
+      ],
+      "notes": [
+        "Implementar caché HTTP",
+        "Comprimir imágenes",
+        "Requerimientos: 13.1, 13.4, 13.6"
+      ]
+    },
+    "29": {
+      "title": "4.3 Implementar validación y seguridad",
+      "role": "Desarrollador Full Stack",
+      "action": "agregar validación de datos y medidas de seguridad",
+      "value": "proteger la aplicación de ataques",
+      "scenarios": [
+        {
+          "name": "Validación de entrada",
+          "given": "envío datos al backend",
+          "when": "los datos no cumplen validaciones",
+          "then": "recibo error 400 con mensaje claro"
+        },
+        {
+          "name": "Sanitización",
+          "given": "intento inyectar código",
+          "when": "envío datos maliciosos",
+          "then": "el sistema los sanitiza"
+        }
+      ],
+      "notes": [
+        "Usar class-validator en backend",
+        "Sanitizar en frontend",
+        "Requerimientos: 14.1, 9.6"
+      ]
+    },
+    "30": {
+      "title": "5.1 Escribir pruebas unitarias e integración",
+      "role": "QA Engineer",
+      "action": "crear suite completa de pruebas",
+      "value": "tener código confiable y mantenible",
+      "scenarios": [
+        {
+          "name": "Pruebas unitarias",
+          "given": "tengo funciones implementadas",
+          "when": "escribo pruebas unitarias",
+          "then": "todas las pruebas pasan"
+        },
+        {
+          "name": "Pruebas de integración",
+          "given": "tengo módulos implementados",
+          "when": "escribo pruebas de integración",
+          "then": "los módulos funcionan juntos"
+        }
+      ],
+      "notes": [
+        "Cobertura mínima 80%",
+        "Usar Jest para backend",
+        "Requerimientos: 11.1, 11.2"
+      ]
+    },
+    "31": {
+      "title": "5.2 Escribir pruebas E2E con Cypress",
+      "role": "QA Engineer",
+      "action": "crear pruebas end-to-end",
+      "value": "validar flujos completos de usuario",
+      "scenarios": [
+        {
+          "name": "Prueba de compra",
+          "given": "la aplicación está en producción",
+          "when": "ejecuto prueba de compra completa",
+          "then": "la prueba pasa sin errores"
+        }
+      ],
+      "notes": [
+        "Usar Cypress",
+        "Crear fixtures de datos",
+        "Requerimientos: 11.3"
+      ]
+    },
+    "32": {
+      "title": "6.1 Preparar aplicación para producción",
+      "role": "DevOps Engineer",
+      "action": "preparar la aplicación para despliegue",
+      "value": "poder desplegar en producción de forma segura",
+      "scenarios": [
+        {
+          "name": "Configurar variables de entorno",
+          "given": "voy a desplegar",
+          "when": "creo .env.production",
+          "then": "la aplicación usa configuración de producción"
+        }
+      ],
+      "notes": [
+        "Optimizar builds",
+        "Configurar HTTPS/SSL",
+        "Requerimientos: 12.4, 13.1, 14.3"
+      ]
+    },
+    "33": {
+      "title": "6.2 Desplegar en producción",
+      "role": "DevOps Engineer",
+      "action": "desplegar aplicación en entorno de producción",
+      "value": "tener aplicación accesible públicamente",
+      "scenarios": [
+        {
+          "name": "Desplegar backend",
+          "given": "tengo aplicación lista",
+          "when": "despliego en Heroku/AWS",
+          "then": "backend está accesible en URL pública"
+        },
+        {
+          "name": "Desplegar frontend",
+          "given": "tengo build de producción",
+          "when": "despliego en Vercel/Netlify",
+          "then": "frontend está accesible en URL pública"
+        }
+      ],
+      "notes": [
+        "Usar MongoDB Atlas",
+        "Configurar backups",
+        "Requerimientos: 12.1, 12.6"
+      ]
+    },
+    "34": {
+      "title": "7.1 Documentar proyecto y preparar portafolio",
+      "role": "Documentador",
+      "action": "crear documentación completa y preparar portafolio",
+      "value": "tener proyecto bien documentado para entrevistas",
+      "scenarios": [
+        {
+          "name": "Documentar arquitectura",
+          "given": "el proyecto está completo",
+          "when": "creo documento de arquitectura",
+          "then": "el equipo entiende la estructura"
+        },
+        {
+          "name": "Crear README atractivo",
+          "given": "el proyecto está en GitHub",
+          "when": "creo README con capturas",
+          "then": "el proyecto se ve profesional"
+        }
+      ],
+      "notes": [
+        "Incluir diagramas",
+        "Documentar API",
+        "Requerimientos: 12.1, 12.3, 12.5"
+      ]
+    },
+    "35": {
+      "title": "8.1 Preparar presentación final",
+      "role": "Presentador",
+      "action": "preparar presentación y demo del proyecto",
+      "value": "poder presentar proyecto de forma profesional",
+      "scenarios": [
+        {
+          "name": "Crear presentación",
+          "given": "el proyecto está completo",
+          "when": "creo diapositivas con arquitectura y resultados",
+          "then": "tengo presentación lista"
+        },
+        {
+          "name": "Preparar demo",
+          "given": "tengo presentación",
+          "when": "practico demo en vivo",
+          "then": "puedo demostrar flujos sin errores"
+        }
+      ],
+      "notes": [
+        "Incluir métricas y resultados",
+        "Preparar respuestas de preguntas",
+        "Requerimientos: 12.5"
+      ]
+    },
+    "36": {
+      "title": "2.1.6 Escribir pruebas unitarias para autenticación",
+      "role": "QA Engineer",
+      "action": "escribir pruebas unitarias para autenticación",
+      "value": "validar que la autenticación funciona correctamente",
+      "scenarios": [
+        {
+          "name": "Propiedad 1: Tokens JWT válidos permiten acceso",
+          "given": "tengo un token JWT válido",
+          "when": "hago solicitud con el token",
+          "then": "la solicitud es autorizada"
+        },
+        {
+          "name": "Propiedad 2: Tokens expirados son rechazados",
+          "given": "tengo un token JWT expirado",
+          "when": "hago solicitud con el token",
+          "then": "recibo error 401"
+        },
+        {
+          "name": "Propiedad 3: Contraseñas hasheadas no son reversibles",
+          "given": "tengo contraseña hasheada",
+          "when": "intento revertir el hash",
+          "then": "no puedo obtener la contraseña original"
+        }
+      ],
+      "notes": [
+        "Valida: Requerimientos 1.1, 1.3, 1.6, 14.2",
+        "Usar Jest para pruebas",
+        "Cobertura mínima 80%"
+      ]
+    },
+    "37": {
+      "title": "2.2.5 Escribir pruebas unitarias para productos",
+      "role": "QA Engineer",
+      "action": "escribir pruebas unitarias para productos",
+      "value": "validar que la gestión de productos funciona correctamente",
+      "scenarios": [
+        {
+          "name": "Propiedad 4: Productos creados son recuperables",
+          "given": "creo un producto",
+          "when": "busco el producto por ID",
+          "then": "encuentro el producto con datos correctos"
+        },
+        {
+          "name": "Propiedad 5: Productos agotados no aparecen en catálogo",
+          "given": "un producto tiene stock = 0",
+          "when": "hago GET a /products",
+          "then": "el producto no aparece en la lista"
+        },
+        {
+          "name": "Propiedad 6: Eliminación de producto limpia referencias",
+          "given": "elimino un producto",
+          "when": "busco referencias al producto",
+          "then": "no hay referencias huérfanas"
+        }
+      ],
+      "notes": [
+        "Valida: Requerimientos 2.1, 2.3, 3.5, 10.6",
+        "Usar Jest para pruebas",
+        "Cobertura mínima 80%"
+      ]
+    },
+    "38": {
+      "title": "2.3.5 Escribir pruebas unitarias para pedidos",
+      "role": "QA Engineer",
+      "action": "escribir pruebas unitarias para pedidos",
+      "value": "validar que la gestión de pedidos funciona correctamente",
+      "scenarios": [
+        {
+          "name": "Propiedad 10: Pedido contiene productos del carrito",
+          "given": "creo un pedido desde carrito",
+          "when": "verifico los productos del pedido",
+          "then": "contiene exactamente los productos del carrito"
+        },
+        {
+          "name": "Propiedad 11: Pedido solo visible para propietario",
+          "given": "soy usuario normal",
+          "when": "intento ver pedido de otro usuario",
+          "then": "recibo error 403"
+        },
+        {
+          "name": "Propiedad 12: Cancelación de pedido restaura stock",
+          "given": "cancelo un pedido",
+          "when": "verifico el stock de productos",
+          "then": "el stock se incrementó"
+        }
+      ],
+      "notes": [
+        "Valida: Requerimientos 5.3, 5.4, 6.4, 7.4",
+        "Usar Jest para pruebas",
+        "Cobertura mínima 80%"
+      ]
+    },
+    "39": {
+      "title": "3.3.6 Escribir pruebas unitarias para carrito",
+      "role": "QA Engineer",
+      "action": "escribir pruebas unitarias para carrito",
+      "value": "validar que el carrito funciona correctamente",
+      "scenarios": [
+        {
+          "name": "Propiedad 7: Cantidad en carrito no excede stock",
+          "given": "intento agregar más cantidad que stock",
+          "when": "agrego al carrito",
+          "then": "recibo error o se limita a stock disponible"
+        },
+        {
+          "name": "Propiedad 8: Total del carrito es suma correcta",
+          "given": "tengo productos en carrito",
+          "when": "calculo el total",
+          "then": "el total es la suma correcta de precios"
+        },
+        {
+          "name": "Propiedad 9: Carrito vacío después de checkout",
+          "given": "completo checkout",
+          "when": "verifico el carrito",
+          "then": "el carrito está vacío"
+        }
+      ],
+      "notes": [
+        "Valida: Requerimientos 4.2, 4.5, 4.6, 5.4",
+        "Usar Jasmine/Karma para pruebas Angular",
+        "Cobertura mínima 80%"
+      ]
+    },
+    "40": {
+      "title": "3.1.6 Escribir pruebas unitarias para autenticación frontend",
+      "role": "QA Engineer",
+      "action": "escribir pruebas unitarias para autenticación frontend",
+      "value": "validar que la autenticación en frontend funciona",
+      "scenarios": [
+        {
+          "name": "Pruebas de componentes de login",
+          "given": "tengo componente LoginComponent",
+          "when": "escribo pruebas unitarias",
+          "then": "todas las pruebas pasan"
+        },
+        {
+          "name": "Pruebas de servicio de autenticación",
+          "given": "tengo servicio AuthService",
+          "when": "escribo pruebas unitarias",
+          "then": "todas las pruebas pasan"
+        }
+      ],
+      "notes": [
+        "Valida: Requerimientos 11.1",
+        "Usar Jasmine/Karma",
+        "Cobertura mínima 80%"
+      ]
+    }
+  }
+}
